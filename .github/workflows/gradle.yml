@@ -16,8 +16,9 @@ jobs:
 
       - name: Start SUT in background
         run: |
-          java -jar ./artifacts/app-card-delivery.jar &
+          nohup java -jar ./artifacts/app-card-delivery.jar > sut.log 2>&1 &
           sleep 15
+          cat sut.log
 
       - name: Build and Test with Gradle
-        run: ./gradlew test --info -Dselenide.headless=true
+        run: bash gradlew test --info -Dselenide.headless=true
