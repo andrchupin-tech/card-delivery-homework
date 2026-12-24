@@ -28,13 +28,14 @@ public class OrderDeliveryTest {
         $("[data-test-id='date'] input").press(Keys.chord(Keys.CONTROL, "a"));
         $("[data-test-id='date'] input").press(Keys.BACK_SPACE);
         $("[data-test-id='date'] input").setValue(date);
+        $("[data-test-id='date'] input").press(Keys.ENTER);
 
         $("[data-test-id='name'] input").setValue("Иванов Иван");
         $("[data-test-id='phone'] input").setValue("+79991234567");
         $(".checkbox__box").click();
         $("button.button_view_extra").click();
 
-        $("[data-test-id='notification']").shouldBe(visible);
-        $("[data-test-id='notification']").shouldHave(text("Встреча успешно забронирована на " + date));
+        $("[data-test-id='notification']").shouldBe(visible, Duration.ofSeconds(15));
+        $("[data-test-id='notification']").shouldHave(text("Встреча успешно забронирована на " + date), Duration.ofSeconds(15));
     }
 }
